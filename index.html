@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Rashid | Python Full-Stack Developer (Django &amp; React)</title>
+  <meta name="description" content="Portfolio of Muhammad Rashid, a Python Full-Stack Developer from Wayanad, Kerala specializing in Python, Django, Django REST Framework, React.js, JavaScript, Bootstrap, and MySQL." />
+  <meta name="keywords" content="Muhammad Rashid, Python Full-Stack Developer, Django Developer, Django REST Framework, React.js, JavaScript, Bootstrap, MySQL, SQLite, Wayanad, Kerala, India" />
+  <meta name="author" content="Muhammad Rashid" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#050811" />
+  <link rel="canonical" href="https://rashyzz.github.io/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rashyzz.github.io/" />
+  <meta property="og:title" content="Muhammad Rashid | Python Full-Stack Developer" />
+  <meta property="og:description" content="Python Full-Stack Developer specializing in Django, Django REST Framework, React.js, JavaScript, Bootstrap, and MySQL." />
+  <meta property="og:image" content="assets/profile.png" />
+  <meta property="og:site_name" content="Muhammad Rashid Portfolio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Muhammad Rashid | Python Full-Stack Developer" />
+  <meta name="twitter:description" content="Python Full-Stack Developer specializing in Django, Django REST Framework, React.js, JavaScript, Bootstrap, and MySQL." />
+  <meta name="twitter:image" content="assets/profile.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050811'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2300e5ff' stroke-width='4' stroke-dasharray='8 4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%2300e5ff'/%3E%3C/svg%3E" />
+
+  <!-- Structured Data (JSON-LD Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhammad Rashid",
+    "jobTitle": "Python Full-Stack Developer",
+    "url": "https://rashyzz.github.io/",
+    "image": "assets/profile.png",
+    "email": "mailto:rashid730617@gmail.com",
+    "telephone": "+91-8078275924",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Wayanad",
+      "addressRegion": "Kerala",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "WMO Imam Gazzali Arts and Science College, Koolivayal (Kannur University)"
+    },
+    "knowsAbout": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "JavaScript",
+      "React.js",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+      "MySQL",
+      "SQLite",
+      "REST API",
+      "JWT Authentication",
+      "Git",
+      "GitHub"
+    ],
+    "sameAs": [
+      "https://github.com/rashyzz",
+      "https://www.linkedin.com/in/muhammad-rashid-42608329a"
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+
+  <!-- Avengers Stark-Tech HUD Preloader -->
+  <div id="avengersLoader" class="avengers-loader" aria-label="Loading portfolio">
+    <div class="loader-reactor" aria-hidden="true">
+      <div class="reactor-ring-outer"></div>
+      <div class="reactor-ring-mid"></div>
+      <div class="reactor-core"></div>
+    </div>
+    <div class="loader-title font-mono mt-4">MUHAMMAD RASHID // STARK-TECH HUD</div>
+    <div id="loaderStatus" class="loader-status font-mono small mt-2">POWERING ARC REACTOR...</div>
+    <div class="loader-progress mt-3" aria-hidden="true">
+      <div class="loader-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold font-mono" href="#hero">
+        <span class="text-accent">&lt;</span>MuhammadRashid<span class="text-accent">/&gt;</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button id="themeToggle" class="btn btn-outline-secondary btn-sm rounded-circle theme-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+        <ul class="navbar-nav ms-auto me-lg-3 gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div id="hudScrollProgress" class="hud-scroll-progress" aria-hidden="true"></div>
+  </nav>
+  <div id="hudTeleportFlash" class="hud-teleport-flash" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section d-flex align-items-center min-vh-100">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7 reveal">
+          <span class="badge status-badge mb-3 px-3 py-2 font-mono">
+            <span class="status-dot me-2"></span>STARK-TECH HUD // AVAILABLE FOR ROLES
+          </span>
+          <h1 class="display-4 fw-extrabold mb-3">
+            Hi, I'm <span class="gradient-text">Muhammad Rashid</span>
+          </h1>
+          <h2 class="h3 fw-semibold mb-4 text-secondary-emphasis">
+            Full Stack Developer &mdash; <span id="typedRole" class="font-mono text-accent"></span><span class="cursor-blink">|</span>
+          </h2>
+          <p class="lead text-body-secondary mb-4 pe-lg-5">
+            Python Full Stack Developer with hands-on training in <strong>Python, Django, Django REST Framework, React.js</strong>, and <strong>MySQL</strong>. Focused on building responsive web apps, RESTful APIs, and database-driven solutions.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#projects" class="btn btn-accent btn-lg px-4">
+              <i class="bi bi-code-slash me-2"></i>View Projects
+            </a>
+            <a href="#contact" class="btn btn-outline-light-custom btn-lg px-4">
+              <i class="bi bi-envelope me-2"></i>Get In Touch
+            </a>
+          </div>
+          <div class="d-flex align-items-center gap-3 social-links">
+            <a href="https://github.com/rashyzz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/muhammad-rashid-42608329a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="mailto:rashid730617@gmail.com" aria-label="Email" class="social-icon">
+              <i class="bi bi-envelope-fill"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5 reveal">
+          <div class="hero-portrait-stage mx-auto">
+            <div class="arc-reactor-ring" aria-hidden="true"></div>
+            <div class="arc-reactor-ring ring-inner" aria-hidden="true"></div>
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="hero-3d-card shadow-lg" id="hero3dCard">
+              <div class="portrait-frame">
+                <img src="assets/profile.png" alt="Muhammad Rashid - Python Full-Stack Developer" class="hero-portrait-img" width="1024" height="1024" loading="eager" />
+                <div class="portrait-glare" aria-hidden="true"></div>
+              </div>
+              <div class="float-chip chip-top font-mono">
+                <i class="bi bi-braces text-accent me-2"></i>Python &bull; Django &bull; React.js
+              </div>
+              <div class="float-chip chip-bottom">
+                <span class="status-dot me-2"></span>Python Full Stack Developer
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (Iron Man Theme Animation) -->
+  <section id="about" class="py-6">
+    <div class="hero-fx hero-fx-ironman" aria-hidden="true">
+      <div class="repulsor-wave"></div>
+      <div class="repulsor-wave delay-1"></div>
+      <div class="repulsor-beam"></div>
+      <svg class="ironman-svg" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 26 L44 10 H76 L95 26 L102 68 L84 118 L60 132 L36 118 L18 68 Z" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="2.5"/>
+        <path d="M35 28 L46 18 H74 L85 28 L88 64 L75 104 L60 114 L45 104 L32 64 Z" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2"/>
+        <path class="ironman-eye" d="M37 56 L55 61 L51 67 L38 63 Z" fill="#00e5ff"/>
+        <path class="ironman-eye" d="M83 56 L65 61 L69 67 L82 63 Z" fill="#00e5ff"/>
+        <path d="M46 92 H74 L68 103 H52 Z" stroke="#f59e0b" stroke-width="2" fill="rgba(0,229,255,0.12)"/>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="section-header text-center mb-5 reveal">
+        <span class="section-tag font-mono">// MISSION_01 : ABOUT ME</span>
+        <h2 class="fw-bold mt-2">Engineering End-to-End Solutions</h2>
+      </div>
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-6 reveal">
+          <div class="custom-card p-4 p-lg-5 h-100">
+            <h3 class="h4 fw-bold mb-3">Building Efficient, User-Friendly Web Applications</h3>
+            <p class="text-body-secondary">
+              I am a Python Full Stack Developer from Wayanad, Kerala with hands-on training in Python, Django, Django REST Framework, JavaScript, React.js, HTML, CSS, and REST APIs.
+            </p>
+            <p class="text-body-secondary mb-0">
+              Experienced in building responsive interfaces, designing MySQL &amp; SQLite databases, implementing JWT authentication, and integrating third-party APIs.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="custom-card stat-card p-4 text-center h-100">
+                <div class="h3 fw-bold text-accent mb-1">Django + DRF</div>
+                <div class="small text-body-secondary">Python Backend &amp; REST APIs</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="custom-card stat-card p-4 text-center h-100">
+                <div class="h3 fw-bold text-accent mb-1">React + BS5</div>
+                <div class="small text-body-secondary">Responsive Frontend &amp; UI</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="custom-card stat-card p-4 text-center h-100">
+                <div class="h3 fw-bold text-accent mb-1">BCA</div>
+                <div class="small text-body-secondary">Kannur University (2023&ndash;2026)</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="custom-card stat-card p-4 text-center h-100">
+                <div class="h3 fw-bold text-accent mb-1">EN / ML</div>
+                <div class="small text-body-secondary">English &amp; Malayalam</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section (Thor Theme Animation) -->
+  <section id="skills" class="py-6 section-alt">
+    <div class="hero-fx hero-fx-thor" aria-hidden="true">
+      <svg class="thor-lightning bolt-left" viewBox="0 0 90 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M55 0 L24 88 H52 L16 220 L74 106 H44 Z" stroke="#00e5ff" stroke-width="2.5" fill="rgba(0,229,255,0.16)"/>
+      </svg>
+      <svg class="thor-lightning bolt-right" viewBox="0 0 90 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M35 0 L66 84 H38 L74 220 L16 108 H46 Z" stroke="#38bdf8" stroke-width="2.5" fill="rgba(56,189,248,0.14)"/>
+      </svg>
+      <svg class="mjolnir-svg" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="24" width="80" height="44" rx="6" fill="rgba(148,163,184,0.18)" stroke="#00e5ff" stroke-width="2.5"/>
+        <path d="M32 24 L40 16 H80 L88 24 M32 68 L40 74 H80 L88 68" stroke="#f59e0b" stroke-width="2"/>
+        <path d="M48 40 L64 40 L54 50 L68 50 L50 60" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="54" y="74" width="12" height="52" rx="4" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="60" cy="128" r="7" stroke="#00e5ff" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="section-header text-center mb-5 reveal">
+        <span class="section-tag font-mono">// ARSENAL : TECH STACK</span>
+        <h2 class="fw-bold mt-2">Skills &amp; Technologies</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="custom-card p-4 h-100 skill-card">
+            <div class="skill-icon mb-3"><i class="bi bi-server"></i></div>
+            <h3 class="h5 fw-bold mb-3">Languages &amp; Backend</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">Django</span>
+              <span class="skill-badge">Django REST Framework</span>
+              <span class="skill-badge">REST API</span>
+              <span class="skill-badge">JWT Authentication</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="custom-card p-4 h-100 skill-card">
+            <div class="skill-icon mb-3"><i class="bi bi-layout-text-window-reverse"></i></div>
+            <h3 class="h5 fw-bold mb-3">Frontend</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="skill-badge">React.js</span>
+              <span class="skill-badge">HTML5</span>
+              <span class="skill-badge">CSS3</span>
+              <span class="skill-badge">Bootstrap</span>
+              <span class="skill-badge">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="custom-card p-4 h-100 skill-card">
+            <div class="skill-icon mb-3"><i class="bi bi-database"></i></div>
+            <h3 class="h5 fw-bold mb-3">Databases</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="skill-badge">MySQL</span>
+              <span class="skill-badge">SQLite</span>
+              <span class="skill-badge">SQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="custom-card p-4 h-100 skill-card">
+            <div class="skill-icon mb-3"><i class="bi bi-plug"></i></div>
+            <h3 class="h5 fw-bold mb-3">Tools &amp; Integrations</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="skill-badge">Git</span>
+              <span class="skill-badge">GitHub</span>
+              <span class="skill-badge">API Integration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (Spider-Man Theme Animation) -->
+  <section id="projects" class="py-6">
+    <div class="hero-fx hero-fx-spiderman" aria-hidden="true">
+      <svg class="spidey-web-corner" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="rgba(239,68,68,0.32)" stroke-width="1.5">
+          <line x1="220" y1="0" x2="20" y2="20"/>
+          <line x1="220" y1="0" x2="45" y2="95"/>
+          <line x1="220" y1="0" x2="105" y2="165"/>
+          <line x1="220" y1="0" x2="185" y2="205"/>
+          <path d="M165 0 Q168 42 220 55"/>
+          <path d="M115 0 Q125 78 220 108"/>
+          <path d="M62 0 Q82 118 220 165"/>
+        </g>
+      </svg>
+      <div class="spidey-swing-rig">
+        <div class="spidey-thread"></div>
+        <div class="spidey-sense-ring"></div>
+        <svg class="spidey-emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="42" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2"/>
+          <ellipse cx="50" cy="52" rx="10" ry="15" fill="#ef4444"/>
+          <circle cx="50" cy="34" r="6" fill="#ef4444"/>
+          <path d="M43 44 L22 24 L18 36 M41 50 L16 48 L14 62 M43 56 L22 72 L24 84 M46 62 L34 84" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M57 44 L78 24 L82 36 M59 50 L84 48 L86 62 M57 56 L78 72 L76 84 M54 62 L66 84" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="container">
+      <div class="section-header text-center mb-4 reveal">
+        <span class="section-tag font-mono">// MISSIONS : FEATURED WORK</span>
+        <h2 class="fw-bold mt-2">Selected Projects</h2>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-5 reveal" id="projectFilters">
+        <button class="btn btn-filter active" data-filter="all">All</button>
+        <button class="btn btn-filter" data-filter="fullstack">Full-Stack</button>
+        <button class="btn btn-filter" data-filter="backend">Backend / API</button>
+        <button class="btn btn-filter" data-filter="frontend">Frontend</button>
+      </div>
+
+      <div class="row g-4" id="projectsGrid">
+        <!-- Project 1 (Featured from Resume) -->
+        <div class="col-md-6 project-item reveal" data-category="fullstack">
+          <div class="custom-card project-card h-100 d-flex flex-column">
+            <div class="project-banner banner-1 d-flex align-items-center justify-content-center">
+              <i class="bi bi-calendar2-check display-4 text-white opacity-75"></i>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-accent-subtle text-accent">Full-Stack</span>
+                <span class="font-mono small text-body-secondary">2025 &ndash; 2026</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Online Turf &amp; Pool Booking Management System</h3>
+              <p class="text-body-secondary small flex-grow-1">
+                Full-stack booking platform for turf, pool, and slot management with authentication, availability checks, and online payment integration.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Django</span>
+                <span class="tech-pill">MySQL</span>
+                <span class="tech-pill">Bootstrap</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-accent flex-grow-1 view-project-btn"
+                  data-title="Online Turf and Pool Booking Management System"
+                  data-category="Full-Stack (2025 - 2026)"
+                  data-stack="Python, Django, MySQL, HTML, CSS, Bootstrap"
+                  data-summary="Comprehensive turf and pool booking management system handling user authentication, real-time slot availability checking, booking management, and online payment records."
+                  data-highlights="Developed the backend for turf, pool, and slot management using Python and Django.|Designed a MySQL database to store user, booking, and payment records.|Implemented user registration, login, slot availability checking, and booking operations."
+                  data-github="https://github.com/rashyzz"
+                  data-live="https://github.com/rashyzz">
+                  Details
+                </button>
+                <a href="https://github.com/rashyzz" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary" aria-label="GitHub Repo">
+                  <i class="bi bi-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: diet-app -->
+        <div class="col-md-6 project-item reveal" data-category="backend">
+          <div class="custom-card project-card h-100 d-flex flex-column">
+            <div class="project-banner banner-2 d-flex align-items-center justify-content-center">
+              <i class="bi bi-heart-pulse display-4 text-white opacity-75"></i>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-accent-subtle text-accent">Backend / API</span>
+                <span class="font-mono small text-body-secondary">Django + DRF</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Diet Lens &mdash; Diet &amp; Nutrition App</h3>
+              <p class="text-body-secondary small flex-grow-1">
+                Python &amp; Django REST Framework backend for managing diet and nutrition records with SQLite storage and environment config.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Django</span>
+                <span class="tech-pill">DRF</span>
+                <span class="tech-pill">SQLite</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-accent flex-grow-1 view-project-btn"
+                  data-title="Diet Lens — Diet & Nutrition App"
+                  data-category="Backend / API"
+                  data-stack="Python, Django, Django REST Framework, SQLite, python-decouple"
+                  data-summary="Django and Django REST Framework backend application (diet & diet_lens apps) built to manage diet and nutrition data with SQLite persistence."
+                  data-highlights="Built with Django and Django REST Framework for structured RESTful endpoints.|Configured SQLite database storage and environment variables with python-decouple.|Organized into modular Django apps (diet and diet_lens) with requirements.txt."
+                  data-github="https://github.com/rashyzz/diet-app"
+                  data-live="https://github.com/rashyzz/diet-app">
+                  Details
+                </button>
+                <a href="https://github.com/rashyzz/diet-app" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary" aria-label="GitHub Repo">
+                  <i class="bi bi-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: expense-tracker -->
+        <div class="col-md-6 project-item reveal" data-category="frontend">
+          <div class="custom-card project-card h-100 d-flex flex-column">
+            <div class="project-banner banner-3 d-flex align-items-center justify-content-center">
+              <i class="bi bi-wallet2 display-4 text-white opacity-75"></i>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-accent-subtle text-accent">Frontend</span>
+                <span class="font-mono small text-body-secondary">React + Vite</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Expense Tracker</h3>
+              <p class="text-body-secondary small flex-grow-1">
+                Interactive expense tracking web app built with React 19 and Vite for recording, categorizing, and monitoring daily spending.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="tech-pill">React.js</span>
+                <span class="tech-pill">Vite</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">CSS3</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-accent flex-grow-1 view-project-btn"
+                  data-title="Expense Tracker"
+                  data-category="Frontend"
+                  data-stack="React 19, Vite, JavaScript ES6+, CSS3, HTML5"
+                  data-summary="Client-side expense tracking application built with React and Vite, featuring clean component architecture and responsive styling."
+                  data-highlights="Built with React 19 and Vite for fast development and optimized builds.|Modular JavaScript components with ESLint code quality configuration.|Responsive custom CSS layout for tracking expenses smoothly."
+                  data-github="https://github.com/rashyzz/expense-tracker"
+                  data-live="https://github.com/rashyzz/expense-tracker">
+                  Details
+                </button>
+                <a href="https://github.com/rashyzz/expense-tracker" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary" aria-label="GitHub Repo">
+                  <i class="bi bi-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: spider-man -->
+        <div class="col-md-6 project-item reveal" data-category="frontend">
+          <div class="custom-card project-card h-100 d-flex flex-column">
+            <div class="project-banner banner-4 d-flex align-items-center justify-content-center">
+              <i class="bi bi-stars display-4 text-white opacity-75"></i>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-accent-subtle text-accent">Frontend</span>
+                <span class="font-mono small text-body-secondary">HTML + CSS</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Spidy &mdash; Spider-Man Showcase</h3>
+              <p class="text-body-secondary small flex-grow-1">
+                Themed Spider-Man web showcase crafted with semantic HTML5, custom CSS3 styling, Google Fonts, and curated visual assets.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="tech-pill">HTML5</span>
+                <span class="tech-pill">CSS3</span>
+                <span class="tech-pill">Responsive UI</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-accent flex-grow-1 view-project-btn"
+                  data-title="Spidy — Spider-Man Showcase"
+                  data-category="Frontend"
+                  data-stack="HTML5, CSS3, Google Fonts, GitHub Pages (CNAME)"
+                  data-summary="Themed Spider-Man showcase page ('Spidy') built with pure HTML5 and custom CSS3 styling, expressive typography, and image assets."
+                  data-highlights="Crafted with semantic HTML5 and custom CSS3 layout & styling.|Styled using curated Google Fonts (Archivo Black, JetBrains Mono, Georama).|Configured with a CNAME file for custom domain GitHub Pages hosting."
+                  data-github="https://github.com/rashyzz/spider-man"
+                  data-live="https://github.com/rashyzz/spider-man">
+                  Details
+                </button>
+                <a href="https://github.com/rashyzz/spider-man" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary" aria-label="GitHub Repo">
+                  <i class="bi bi-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience" class="py-6 section-alt">
+    <div class="container">
+      <div class="section-header text-center mb-5 reveal">
+        <span class="section-tag font-mono">// DOSSIER : EXPERIENCE &amp; EDUCATION</span>
+        <h2 class="fw-bold mt-2">Training &amp; Academic Background</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="timeline">
+            <div class="timeline-item reveal">
+              <div class="custom-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                  <h3 class="h5 fw-bold mb-0">Python Full Stack Developer Trainee</h3>
+                  <span class="badge bg-accent-subtle text-accent font-mono">Present &middot; 7 Months</span>
+                </div>
+                <div class="text-accent small fw-semibold mb-2">Luminar Technolab, Calicut</div>
+                <ul class="text-body-secondary small mb-0 ps-3">
+                  <li>Develop backend applications using Python and Django.</li>
+                  <li>Build REST APIs using Django REST Framework.</li>
+                  <li>Design and manage MySQL databases.</li>
+                  <li>Build frontend interfaces using HTML, CSS, JavaScript, and React.js.</li>
+                  <li>Develop practical, project-based web applications as part of the training program.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <div class="custom-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                  <h3 class="h5 fw-bold mb-0">Bachelor of Computer Applications (BCA)</h3>
+                  <span class="badge bg-accent-subtle text-accent font-mono">2023 &ndash; 2026</span>
+                </div>
+                <div class="text-accent small fw-semibold mb-1">WMO Imam Gazzali Arts and Science College, Koolivayal</div>
+                <div class="text-body-secondary small">Kannur University</div>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <div class="custom-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                  <h3 class="h5 fw-bold mb-0">Higher Secondary (Plus Two), Commerce</h3>
+                  <span class="badge bg-accent-subtle text-accent font-mono">2021 &ndash; 2023</span>
+                </div>
+                <div class="text-accent small fw-semibold mb-1">GMHSS Vellamunda</div>
+                <div class="text-body-secondary small">Government of Kerala</div>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <div class="custom-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                  <h3 class="h5 fw-bold mb-0">SSLC</h3>
+                  <span class="badge bg-accent-subtle text-accent font-mono">2020 &ndash; 2021</span>
+                </div>
+                <div class="text-accent small fw-semibold mb-1">GHSS Tharuvana</div>
+                <div class="text-body-secondary small">Government of Kerala</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-6">
+    <div class="container">
+      <div class="section-header text-center mb-5 reveal">
+        <span class="section-tag font-mono">// COMMS : CONTACT</span>
+        <h2 class="fw-bold mt-2">Let's Build Something Together</h2>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-lg-5 reveal">
+          <div class="custom-card p-4 h-100">
+            <h3 class="h5 fw-bold mb-3">Contact Information</h3>
+            <p class="text-body-secondary small mb-4">
+              Open to Python Full-Stack Developer (Django / React.js) roles and web development projects.
+            </p>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+              <div>
+                <div class="small text-body-secondary">Email</div>
+                <a href="mailto:rashid730617@gmail.com" class="text-decoration-none fw-medium">rashid730617@gmail.com</a>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+              <div>
+                <div class="small text-body-secondary">Phone</div>
+                <a href="tel:+918078275924" class="text-decoration-none fw-medium">+91 8078275924</a>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <div class="small text-body-secondary">Location</div>
+                <span class="fw-medium">Wayanad, Kerala, India</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-linkedin"></i></div>
+              <div>
+                <div class="small text-body-secondary">LinkedIn</div>
+                <a href="https://www.linkedin.com/in/muhammad-rashid-42608329a" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium">linkedin.com/in/muhammad-rashid-42608329a</a>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="contact-icon"><i class="bi bi-github"></i></div>
+              <div>
+                <div class="small text-body-secondary">GitHub</div>
+                <a href="https://github.com/rashyzz" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium">github.com/rashyzz</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal">
+          <div class="custom-card p-4">
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contactName" class="form-label small fw-semibold">Name</label>
+                  <input type="text" class="form-control" id="contactName" placeholder="Your name" required />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="contactEmail" class="form-label small fw-semibold">Email</label>
+                  <input type="email" class="form-control" id="contactEmail" placeholder="you@example.com" required />
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label for="contactSubject" class="form-label small fw-semibold">Subject</label>
+                  <input type="text" class="form-control" id="contactSubject" placeholder="Project inquiry or role" required />
+                  <div class="invalid-feedback">Please enter a subject.</div>
+                </div>
+                <div class="col-12">
+                  <label for="contactMessage" class="form-label small fw-semibold">Message</label>
+                  <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tell me about your project or team..." required></textarea>
+                  <div class="invalid-feedback">Please enter a message.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-accent px-4">
+                    <i class="bi bi-send me-2"></i>Send Message
+                  </button>
+                </div>
+              </div>
+              <div id="formAlert" class="alert alert-success mt-3 d-none mb-0" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>Thanks for reaching out! Your message has been prepared (demo mode).
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top border-secondary-subtle text-center">
+    <div class="container">
+      <p class="small text-body-secondary mb-0">
+        &copy; <span id="currentYear"></span> Muhammad Rashid &middot; Built with HTML, CSS, Bootstrap 5 &amp; JavaScript.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content custom-modal">
+        <div class="modal-header border-secondary-subtle">
+          <div>
+            <span id="modalCategory" class="badge bg-accent-subtle text-accent mb-1"></span>
+            <h2 class="modal-title h5 fw-bold" id="projectModalLabel">Project Title</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modalSummary" class="text-body-secondary"></p>
+          <h3 class="h6 fw-bold mt-3">Key Highlights</h3>
+          <ul id="modalHighlights" class="text-body-secondary small"></ul>
+          <h3 class="h6 fw-bold mt-3">Tech Stack</h3>
+          <p id="modalStack" class="font-mono small text-accent mb-0"></p>
+        </div>
+        <div class="modal-footer border-secondary-subtle">
+          <a id="modalGithub" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary">
+            <i class="bi bi-github me-1"></i>Source Code
+          </a>
+          <a id="modalLive" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            <i class="bi bi-box-arrow-up-right me-1"></i>Live Demo
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

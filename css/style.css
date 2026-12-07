@@ -1,0 +1,1268 @@
+:root {
+  --accent: #00e5ff;
+  --accent-hover: #00b8d4;
+  --accent-subtle: rgba(0, 229, 255, 0.12);
+  --stark-red: #ef4444;
+  --stark-gold: #f59e0b;
+  --bg-body: #050811;
+  --bg-alt: #080d1a;
+  --bg-card: #0c1324;
+  --border-card: rgba(0, 229, 255, 0.2);
+  --text-main: #f1f5f9;
+  --grid-line: rgba(0, 229, 255, 0.04);
+}
+
+[data-bs-theme="light"] {
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-subtle: rgba(2, 132, 199, 0.1);
+  --stark-red: #dc2626;
+  --stark-gold: #d97706;
+  --bg-body: #f1f5f9;
+  --bg-alt: #e2e8f0;
+  --bg-card: #ffffff;
+  --border-card: rgba(2, 132, 199, 0.22);
+  --text-main: #0f172a;
+  --grid-line: rgba(2, 132, 199, 0.05);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  color: var(--text-main);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, .navbar-brand {
+  font-family: "Orbitron", "Inter", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Stark HUD Targeting Reticle Cursor */
+.cursor-dot,
+.cursor-ring {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent);
+  z-index: 9999;
+  box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent);
+}
+
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  border: 2px dashed var(--accent);
+  z-index: 9998;
+  animation: hudSpin 7s linear infinite;
+  transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cursor-visible .cursor-dot,
+.cursor-visible .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-ring.cursor-hover {
+  width: 54px;
+  height: 54px;
+  border-style: solid;
+  border-color: var(--stark-gold);
+  background-color: rgba(245, 158, 11, 0.1);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
+}
+
+.cursor-dot.cursor-hover {
+  background-color: var(--stark-red);
+  box-shadow: 0 0 14px var(--stark-red);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.cursor-ring.cursor-active {
+  width: 26px;
+  height: 26px;
+  border-color: var(--stark-red);
+  background-color: rgba(239, 68, 68, 0.25);
+}
+
+.cursor-dot.cursor-active {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+@keyframes hudSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  .btn,
+  .project-card,
+  .skill-card,
+  .stat-card,
+  .hero-3d-card {
+    cursor: none !important;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: block;
+  }
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.py-6 {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border-card);
+  border-bottom: 1px solid var(--border-card);
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.bg-accent-subtle {
+  background-color: var(--accent-subtle) !important;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+/* Navbar */
+.custom-navbar {
+  background-color: rgba(5, 8, 17, 0.84);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-card);
+  box-shadow: 0 4px 24px rgba(0, 229, 255, 0.08);
+}
+
+[data-bs-theme="light"] .custom-navbar {
+  background-color: rgba(241, 245, 249, 0.9);
+}
+
+.custom-navbar .nav-link {
+  position: relative;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.custom-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--stark-red), var(--stark-gold));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.custom-navbar .nav-link.active,
+.custom-navbar .nav-link:hover {
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+}
+
+.custom-navbar .nav-link.active::after,
+.custom-navbar .nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.theme-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--border-card);
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+/* Stark HUD Scroll Progress & Section Jump Beam */
+.hud-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--stark-gold), var(--stark-red));
+  box-shadow: 0 0 12px var(--accent);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+.hud-teleport-flash {
+  position: fixed;
+  left: 0;
+  top: -6px;
+  width: 100%;
+  height: 4px;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--stark-gold), var(--accent), transparent);
+  box-shadow: 0 0 24px var(--accent), 0 0 48px rgba(0, 229, 255, 0.55);
+}
+
+.hud-teleport-flash.active {
+  animation: hudSweepDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hudSweepDown {
+  0% {
+    top: 0;
+    opacity: 0.95;
+  }
+  100% {
+    top: 100vh;
+    opacity: 0;
+  }
+}
+
+/* Hero Section */
+.hero-section {
+  padding-top: 5.5rem;
+  background:
+    radial-gradient(circle at 12% 24%, rgba(0, 229, 255, 0.14), transparent 44%),
+    radial-gradient(circle at 86% 72%, rgba(239, 68, 68, 0.14), transparent 44%);
+}
+
+.status-badge {
+  background-color: rgba(0, 229, 255, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.3), 0 0 12px var(--accent);
+  animation: reactorPulse 2s ease-in-out infinite;
+}
+
+@keyframes reactorPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.25), 0 0 10px var(--accent); }
+  50% { box-shadow: 0 0 0 6px rgba(0, 229, 255, 0.08), 0 0 18px var(--accent); }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 45%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  color: var(--stark-gold);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Avengers Repulsor Buttons */
+.btn-accent {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), #0ea5e9);
+  border: none;
+  color: #050811;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-accent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transition: left 0.45s ease;
+}
+
+.btn-accent:hover::before {
+  left: 135%;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  color: #050811;
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.55);
+}
+
+.btn-outline-light-custom {
+  position: relative;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: var(--text-main);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.btn-outline-light-custom:hover {
+  border-color: var(--stark-red);
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
+}
+
+[data-bs-theme="light"] .btn-outline-light-custom:hover {
+  color: var(--stark-red);
+}
+
+.social-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-card);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 1.15rem;
+  text-decoration: none;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-4px) scale(1.08);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+}
+
+/* 3D Hero Portrait + Arc Reactor HUD Rings */
+.hero-portrait-stage {
+  position: relative;
+  max-width: 390px;
+  perspective: 1100px;
+}
+
+.arc-reactor-ring {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 229, 255, 0.35);
+  pointer-events: none;
+  animation: reactorSpin 20s linear infinite;
+  z-index: 0;
+}
+
+.arc-reactor-ring.ring-inner {
+  inset: -12px;
+  border: 2px dotted rgba(245, 158, 11, 0.4);
+  animation: reactorSpinReverse 14s linear infinite;
+}
+
+.hero-portrait-stage:hover .arc-reactor-ring {
+  border-color: rgba(0, 229, 255, 0.75);
+  box-shadow: 0 0 28px rgba(0, 229, 255, 0.28);
+}
+
+@keyframes reactorSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reactorSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.portrait-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.45), rgba(239, 68, 68, 0.35), rgba(245, 158, 11, 0.35));
+  filter: blur(30px);
+  opacity: 0.55;
+  z-index: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hero-portrait-stage:hover .portrait-glow {
+  opacity: 0.95;
+  transform: scale(1.05);
+}
+
+.hero-3d-card {
+  position: relative;
+  z-index: 1;
+  border-radius: 22px;
+  padding: 10px;
+  background: rgba(0, 229, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform;
+}
+
+.hero-3d-card:hover {
+  border-color: var(--stark-gold);
+  box-shadow: 0 24px 60px rgba(0, 229, 255, 0.3) !important;
+}
+
+.portrait-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: transparent;
+  aspect-ratio: 1 / 1.05;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.hero-3d-card:hover .hero-portrait-img {
+  transform: scale(1.06);
+  filter: contrast(1.05) saturate(1.06);
+}
+
+.portrait-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(0, 229, 255, 0.25),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.hero-3d-card:hover .portrait-glare {
+  opacity: 1;
+}
+
+.float-chip {
+  position: absolute;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(5, 8, 17, 0.9);
+  color: #f8fafc;
+  border: 1px solid var(--accent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transform: translateZ(42px);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+[data-bs-theme="light"] .float-chip {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+}
+
+.chip-top {
+  top: 22px;
+  left: -18px;
+}
+
+.chip-bottom {
+  bottom: 22px;
+  right: -18px;
+}
+
+.hero-3d-card:hover .float-chip {
+  transform: translateZ(65px) scale(1.05);
+  border-color: var(--stark-gold);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.4);
+}
+
+@media (max-width: 575.98px) {
+  .chip-top {
+    left: 8px;
+    top: 12px;
+  }
+  .chip-bottom {
+    right: 8px;
+    bottom: 12px;
+  }
+}
+
+/* Section Headers & Stark HUD Cards */
+.section-tag {
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.custom-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.05);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Mouse-follow Arc Reactor spotlight */
+.custom-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 229, 255, 0.14),
+    transparent 45%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+/* Stark HUD Energy Scanline sweep on hover */
+.custom-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(0, 229, 255, 0.12), rgba(245, 158, 11, 0.08), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s ease;
+  z-index: 0;
+}
+
+.custom-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.custom-card:hover::before {
+  opacity: 1;
+}
+
+.custom-card:hover::after {
+  left: 140%;
+}
+
+.skill-card:hover,
+.stat-card:hover,
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 38px rgba(0, 229, 255, 0.22), inset 0 0 18px rgba(0, 229, 255, 0.08);
+}
+
+.skill-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--accent-subtle);
+  color: var(--accent);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.12) rotate(-5deg);
+  background-color: var(--accent);
+  color: #050811;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.6);
+}
+
+.skill-badge {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 3px;
+  background-color: rgba(0, 229, 255, 0.06);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  font-weight: 500;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--stark-gold);
+  color: var(--stark-gold);
+  background-color: rgba(245, 158, 11, 0.12);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.28);
+}
+
+/* Projects */
+.btn-filter {
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+  background-color: var(--bg-card);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  padding: 0.45rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.22s ease;
+}
+
+.btn-filter.active,
+.btn-filter:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #050811;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+
+.project-banner {
+  height: 150px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.project-banner i {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.project-card:hover .project-banner i {
+  transform: scale(1.18) rotate(-6deg);
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.6));
+}
+
+.project-item {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.project-item.filter-show {
+  animation: fadeInScale 0.35s ease forwards;
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(14px);
+    filter: blur(4px) brightness(1.35);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0) brightness(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0) brightness(1);
+  }
+}
+
+/* Avengers-Themed Project Banners */
+.banner-1 { background: linear-gradient(135deg, #991b1b, #d97706); } /* Iron Man Crimson & Gold */
+.banner-2 { background: linear-gradient(135deg, #0369a1, #00b8d4); } /* Arc Reactor Cyan */
+.banner-3 { background: linear-gradient(135deg, #065f46, #10b981); } /* Gamma Emerald */
+.banner-4 { background: linear-gradient(135deg, #4c1d95, #e11d48); } /* Vibranium & Spider-Man */
+
+.tech-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 3px;
+  background-color: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+/* Timeline (Stark Dossier) */
+.timeline {
+  position: relative;
+  padding-left: 1.85rem;
+  border-left: 2px solid rgba(0, 229, 255, 0.3);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.32rem;
+  top: 1.4rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 2px solid var(--bg-alt);
+  box-shadow: 0 0 0 4px var(--accent-subtle), 0 0 14px var(--accent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.timeline-item:hover::before {
+  transform: scale(1.3);
+  background-color: var(--stark-gold);
+  box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.2), 0 0 18px var(--stark-gold);
+}
+
+.timeline-item:hover .custom-card {
+  transform: translateX(8px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(0, 229, 255, 0.16);
+}
+
+/* Contact */
+.contact-icon {
+  width: 42px;
+  height: 42px;
+  background-color: var(--accent-subtle);
+  color: var(--accent);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.custom-modal {
+  background-color: var(--bg-card);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.22);
+}
+
+/* S.H.I.E.L.D. Briefing Modal 3D Unfold Transition */
+.modal.fade .modal-dialog {
+  transform: perspective(1000px) translateY(22px) rotateX(8deg) scale(0.92);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.modal.show .modal-dialog {
+  transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+  opacity: 1;
+}
+
+/* Section Header Energy Divider Transition */
+.section-header::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  margin: 0.85rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--stark-gold), transparent);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.section-header.visible::after {
+  width: 110px;
+}
+
+/* Avengers Section-to-Section Scroll Transitions */
+section[id]:not(#hero) {
+  position: relative;
+  overflow: hidden;
+  --sec-accent: var(--accent);
+  --sec-glow: rgba(0, 229, 255, 0.14);
+  opacity: 0.18;
+  transform: translateY(44px) scale(0.985);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#about { --sec-accent: #00e5ff; --sec-glow: rgba(0, 229, 255, 0.15); }
+#skills { --sec-accent: #f59e0b; --sec-glow: rgba(245, 158, 11, 0.14); }
+#projects { --sec-accent: #ef4444; --sec-glow: rgba(239, 68, 68, 0.14); }
+#experience { --sec-accent: #a855f7; --sec-glow: rgba(168, 85, 247, 0.14); }
+#contact { --sec-accent: #10b981; --sec-glow: rgba(16, 185, 129, 0.14); }
+
+section[id]:not(#hero).section-entered {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Section Top Energy Aura */
+section[id]:not(#hero)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 220px;
+  background: radial-gradient(ellipse 68% 180px at 50% 0%, var(--sec-glow), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.8s ease;
+}
+
+section[id]:not(#hero).section-entered::after {
+  opacity: 1;
+}
+
+section[id]:not(#hero) > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Stark HUD Laser Scanner Sweep on Scroll */
+section[id]:not(#hero)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, var(--sec-accent) 35%, #ffffff 50%, var(--sec-accent) 65%, transparent 95%);
+  box-shadow: 0 0 22px var(--sec-accent), 0 0 48px var(--sec-accent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+section[id]:not(#hero).section-scanning::before {
+  animation: sectionHudScan 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sectionHudScan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Holographic Scroll Reveal */
+.reveal {
+  opacity: 0;
+  clip-path: inset(10% 0 0 0);
+  transform: translateY(28px) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Avengers Stark-Tech HUD Preloader */
+.avengers-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background-color: #050811;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 0.65s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.55s ease, transform 0.6s ease;
+}
+
+.avengers-loader.loader-hidden {
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.loader-reactor {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reactor-ring-outer,
+.reactor-ring-mid,
+.reactor-core {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.reactor-ring-outer {
+  inset: 0;
+  border: 3px dashed #00e5ff;
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.45);
+  animation: reactorSpin 4s linear infinite;
+}
+
+.reactor-ring-mid {
+  inset: 14px;
+  border: 3px dotted #f59e0b;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+  animation: reactorSpinReverse 2.6s linear infinite;
+}
+
+.reactor-core {
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle, #ffffff 10%, #00e5ff 55%, #0284c7 100%);
+  box-shadow: 0 0 28px #00e5ff, 0 0 55px rgba(0, 229, 255, 0.65);
+  animation: reactorPulse 1.4s ease-in-out infinite;
+}
+
+.loader-title {
+  color: #f8fafc;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.loader-status {
+  color: #00e5ff;
+  letter-spacing: 0.1em;
+}
+
+.loader-progress {
+  width: min(280px, 78vw);
+  height: 4px;
+  background: rgba(0, 229, 255, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.loader-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #00e5ff, #f59e0b, #ef4444);
+  box-shadow: 0 0 14px #00e5ff;
+  animation: loaderFill 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes loaderFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Avengers Character Section Animations */
+.hero-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* 1. Iron Man Animation (#about) */
+.hero-fx-ironman .ironman-svg {
+  position: absolute;
+  right: 4%;
+  top: 38px;
+  width: 112px;
+  opacity: 0.32;
+  filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.4));
+  animation: ironmanHover 4.5s ease-in-out infinite;
+}
+
+.hero-fx-ironman .ironman-eye {
+  animation: ironEyesPulse 2.4s ease-in-out infinite;
+}
+
+.hero-fx-ironman .repulsor-wave {
+  position: absolute;
+  right: calc(4% + 16px);
+  top: 56px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.45);
+  animation: repulsorExpand 3.2s ease-out infinite;
+}
+
+.hero-fx-ironman .repulsor-wave.delay-1 {
+  animation-delay: 1.6s;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.hero-fx-ironman .repulsor-beam {
+  position: absolute;
+  top: 94px;
+  right: calc(4% + 56px);
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00e5ff, #ffffff);
+  box-shadow: 0 0 18px #00e5ff, 0 0 36px #00e5ff;
+  opacity: 0;
+}
+
+#about.section-scanning .repulsor-beam {
+  animation: repulsorFire 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ironmanHover {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-2deg); }
+}
+
+@keyframes ironEyesPulse {
+  0%, 100% { opacity: 0.75; filter: drop-shadow(0 0 6px #00e5ff); }
+  50% { opacity: 1; filter: drop-shadow(0 0 14px #00e5ff); }
+}
+
+@keyframes repulsorExpand {
+  0% { transform: scale(0.5); opacity: 0.75; }
+  100% { transform: scale(2.35); opacity: 0; }
+}
+
+@keyframes repulsorFire {
+  0% { width: 0; opacity: 0.95; }
+  70% { width: 45vw; opacity: 0.85; }
+  100% { width: 65vw; opacity: 0; }
+}
+
+/* 2. Thor Animation (#skills) */
+.hero-fx-thor .mjolnir-svg {
+  position: absolute;
+  left: 4%;
+  top: 36px;
+  width: 108px;
+  opacity: 0.32;
+  filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.45));
+  animation: mjolnirFloat 4.2s ease-in-out infinite;
+}
+
+#skills.section-scanning .mjolnir-svg {
+  animation: mjolnirDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards, mjolnirFloat 4.2s ease-in-out 0.85s infinite;
+}
+
+.hero-fx-thor .thor-lightning {
+  position: absolute;
+  top: 0;
+  width: 78px;
+  opacity: 0;
+  filter: drop-shadow(0 0 16px #00e5ff);
+}
+
+.hero-fx-thor .bolt-left {
+  left: 11%;
+  animation: thorFlash 4.8s ease-in-out infinite;
+}
+
+.hero-fx-thor .bolt-right {
+  right: 6%;
+  animation: thorFlash 4.8s ease-in-out 2.2s infinite;
+}
+
+@keyframes mjolnirDrop {
+  0% { transform: translateY(-90px) rotate(-20deg) scale(1.15); opacity: 0; }
+  65% { transform: translateY(8px) rotate(4deg) scale(1); opacity: 0.48; }
+  100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.32; }
+}
+
+@keyframes mjolnirFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes thorFlash {
+  0%, 82%, 100% { opacity: 0.04; }
+  85% { opacity: 0.65; }
+  88% { opacity: 0.12; }
+  91% { opacity: 0.78; }
+  95% { opacity: 0.08; }
+}
+
+/* 3. Spider-Man Animation (#projects) */
+.hero-fx-spiderman .spidey-web-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 220px;
+  height: 220px;
+  opacity: 0.5;
+}
+
+.hero-fx-spiderman .spidey-swing-rig {
+  position: absolute;
+  top: 0;
+  right: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: spideySwing 4.6s ease-in-out infinite;
+}
+
+.hero-fx-spiderman .spidey-thread {
+  width: 2px;
+  height: 68px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(239, 68, 68, 0.75));
+}
+
+.hero-fx-spiderman .spidey-emblem-svg {
+  width: 84px;
+  height: 84px;
+  opacity: 0.42;
+  filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.45));
+}
+
+.hero-fx-spiderman .spidey-sense-ring {
+  position: absolute;
+  top: 68px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px dashed rgba(239, 68, 68, 0.55);
+  animation: spideySense 3s ease-out infinite;
+}
+
+@keyframes spideySwing {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes spideySense {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-fx-ironman .ironman-svg,
+  .hero-fx-thor .mjolnir-svg {
+    width: 72px;
+    opacity: 0.2;
+  }
+  .hero-fx-spiderman .spidey-emblem-svg,
+  .hero-fx-spiderman .spidey-sense-ring {
+    width: 58px;
+    height: 58px;
+  }
+  .hero-fx-spiderman .spidey-thread {
+    height: 44px;
+  }
+  .hero-fx-spiderman .spidey-web-corner {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-reactor-ring,
+  .cursor-ring,
+  .status-dot,
+  .reactor-ring-outer,
+  .reactor-ring-mid,
+  .reactor-core,
+  .hud-teleport-flash.active,
+  section[id]:not(#hero).section-scanning::before,
+  .hero-fx-ironman .ironman-svg,
+  .hero-fx-ironman .ironman-eye,
+  .hero-fx-ironman .repulsor-wave,
+  .hero-fx-ironman .repulsor-beam,
+  .hero-fx-thor .mjolnir-svg,
+  .hero-fx-thor .thor-lightning,
+  .hero-fx-spiderman .spidey-swing-rig,
+  .hero-fx-spiderman .spidey-sense-ring {
+    animation: none;
+  }
+  section[id]:not(#hero) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .reveal {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .section-header::after {
+    width: 110px;
+    transition: none;
+  }
+}
